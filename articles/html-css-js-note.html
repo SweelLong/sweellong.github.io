@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端学习笔记 - 有感记录 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="HTML + CSS + JavaScript 的基础学习笔记，轻松上手前端开发">
+    <meta name="keywords" content="前端学习笔记, 有感记录, SweelLong, 前端, 笔记, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/html-css-js-note.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="前端学习笔记 - 有感记录 | 浮华のloc">
+    <meta property="og:description" content="HTML + CSS + JavaScript 的基础学习笔记，轻松上手前端开发">
+    <meta property="og:url" content="https://blog.swiro.top/articles/html-css-js-note.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="前端学习笔记 - 有感记录 | 浮华のloc">
+    <meta name="twitter:description" content="HTML + CSS + JavaScript 的基础学习笔记，轻松上手前端开发">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">前端学习笔记</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2025-04-25</span></span>
+                        <span class="post-category"><span id="article-category">有感记录</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">11351</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">38</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>HTML基础教程</h2>
+<h3>HTML文档结构</h3>
+<p>HTML文档由多个部分组成，包括文档类型声明、HTML标签、头部信息和主体内容等。</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;页面标题&lt;/title&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;图标路径 - 网站图标&quot;&gt;
+&lt;link rel=&quot;shortcut&quot; href=&quot;图标路径 - 地址栏显示图标&quot;&gt;
+&lt;!-- 其他元数据和资源引用 --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- 页面内容 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3>HTML标签</h3>
+<h4>标题标签</h4>
+<p>HTML提供了6级标题标签，从H1到H6，用于表示不同级别的标题。</p>
+<pre><code>&lt;h1&gt;一级标题，一个网页尽量出现一次H1&lt;/h1&gt;
+&lt;h2&gt;二级标题&lt;/h2&gt;
+&lt;h3&gt;三级标题&lt;/h3&gt;
+&lt;h4&gt;四级标题&lt;/h4&gt;
+&lt;h5&gt;五级标题&lt;/h5&gt;
+&lt;h6&gt;六级标题&lt;/h6&gt;
+</code></pre>
+<h4>文本标签</h4>
+<p>文本标签用于格式化文本内容，如粗体、斜体、上标等。</p>
+<pre><code>&lt;strong&gt;文本标签：粗体&lt;/strong&gt;
+&lt;em&gt;文本标签：斜体&lt;/em&gt;
+&lt;sup&gt;文本标签：上标&lt;/sup&gt;
+&lt;sub&gt;文本标签：下标&lt;/sub&gt;
+&lt;s&gt;文本标签：中划线&lt;/s&gt;
+&lt;u&gt;文本标签：下划线&lt;/u&gt;
+&lt;big&gt;大号文本&lt;/big&gt;
+&lt;small&gt;小号文本&lt;/small&gt;
+&lt;code&gt;代码文本&lt;/code&gt;
+</code></pre>
+<h4>特殊字符</h4>
+<p>HTML中使用特殊字符实体来表示一些特殊符号。</p>
+<pre><code>空格&amp;nbsp; ：&amp;nbsp;(三个空格等价于一个汉字)
+分节&amp;sect; ：&amp;sect;
+版权&amp;copy; ：&amp;copy;
+注册&amp;reg;  ：&amp;reg;
+商标&amp;trade;：&amp;trade;
+欧元&amp;euro; ：&amp;euro;
+日元&amp;yen;  ：&amp;yen;
+摄氏&amp;deg;  ：&amp;deg;
+大于&gt;   ：&gt;
+</code></pre>
+<h4>列表标签</h4>
+<p>HTML提供了三种列表标签：有序列表、无序列表和定义列表。</p>
+<h5>有序列表</h5>
+<pre><code>&lt;div id=&quot;有序列表&quot;&gt;
+&lt;ol type=&quot;i&quot;&gt;
+&lt;!--只能包含li元素--&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+</code></pre>
+<h5>无序列表</h5>
+<pre><code>&lt;div id=&quot;无序列表&quot;&gt;
+&lt;ul type=&quot;disc&quot;&gt;&lt;!--disc/circle/square--&gt;
+&lt;!--只能包含li元素--&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+<h5>定义列表</h5>
+<pre><code>&lt;div id=&quot;定义列表&quot;&gt;
+&lt;dt&gt;名词1&lt;/dt&gt;
+&lt;dd&gt;描述1&lt;/dd&gt;
+&lt;dt&gt;名词2&lt;/dt&gt;
+&lt;dd&gt;描述2&lt;/dd&gt;
+&lt;dt&gt;名词3&lt;/dt&gt;
+&lt;dd&gt;描述3&lt;/dd&gt;
+&lt;/div&gt;
+</code></pre>
+<h4>表格标签</h4>
+<p>表格用于展示结构化数据，由表头、表体和表脚组成。</p>
+<pre><code>&lt;div id=&quot;表格&quot;&gt;
+&lt;table&gt;
+&lt;caption&gt;表格标题&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;班级&lt;/th&gt;
+&lt;th&gt;姓名&lt;/th&gt;
+&lt;th&gt;总分&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;一班&lt;/td&gt;
+&lt;td&gt;张三&lt;/td&gt;
+&lt;td&gt;100&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;二班&lt;/td&gt;
+&lt;td&gt;李四&lt;/td&gt;
+&lt;td&gt;90&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;三班&lt;/td&gt;
+&lt;td&gt;王五&lt;/td&gt;
+&lt;td&gt;85&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tfoot&gt;
+&lt;tr&gt;
+&lt;td&gt;总分&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;275&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tfoot&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+<h4>图片标签</h4>
+<p>图片标签用于在网页中插入图片，并提供图片的相关属性。</p>
+<pre><code>&lt;img src=&quot;图片路径&quot; alt=&quot;图片描述&quot; width=&quot;图片宽度&quot; height=&quot;图片高度&quot; /&gt;
+</code></pre>
+<h4>链接标签</h4>
+<p>链接标签用于在网页中插入超链接，并提供链接的相关属性。</p>
+<pre><code>&lt;a href=&quot;链接地址&quot; target=&quot;_blank&quot;&gt;链接文本&lt;/a&gt;
+</code></pre>
+<h4>表单标签</h4>
+<p>表单标签用于创建网页表单，并提供表单的相关属性。</p>
+<pre><code>&lt;form action=&quot;提交地址&quot; method=&quot;post&quot;&gt;
+&lt;label for=&quot;name&quot;&gt;姓名&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; /&gt;
+&lt;br /&gt;
+&lt;label for=&quot;email&quot;&gt;邮箱&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; /&gt;
+&lt;br /&gt;
+&lt;label for=&quot;message&quot;&gt;留言&lt;/label&gt;
+&lt;textarea id=&quot;message&quot; name=&quot;message&quot;&gt;&lt;/textarea&gt;
+&lt;br /&gt;
+&lt;input type=&quot;submit&quot; value=&quot;提交&quot; /&gt;
+&lt;/form&gt;
+</code></pre>
+<h4>框架标签</h4>
+<p>框架标签用于创建网页内嵌框架，并提供框架的相关属性。</p>
+<pre><code>&lt;iframe src=&quot;框架地址&quot; frameborder=&quot;0&quot;&gt;&lt;/iframe&gt;
+</code></pre>
+<h2>CSS基础教程</h2>
+<h3>CSS选择器</h3>
+<p>CSS选择器用于选择网页元素，并应用相应的样式。</p>
+<h4>标签选择器</h4>
+<p>标签选择器用于选择特定标签。</p>
+<pre><code>标签名 {
+    /* 样式 */
+}
+</code></pre>
+<h4>类选择器</h4>
+<p>类选择器用于选择具有相同类属性的元素。</p>
+<pre><code>.类名 {
+    /* 样式 */
+}
+</code></pre>
+<h4>ID选择器</h4>
+<p>ID选择器用于选择具有相同ID属性的元素。</p>
+<pre><code>#ID名 {
+    /* 样式 */
+}
+</code></pre>
+<h4>通配选择器</h4>
+<p>通配选择器用于选择所有元素。</p>
+<pre><code>* {
+    /* 样式 */
+}
+</code></pre>
+<h4>后代选择器</h4>
+<p>后代选择器用于选择特定元素的后代元素。</p>
+<pre><code>父元素 &gt; 子元素 {
+    /* 样式 */
+}
+</code></pre>
+<h4>子元素选择器</h4>
+<p>子元素选择器用于选择特定元素的直接子元素。</p>
+<pre><code>父元素 &lt; 子元素 {
+    /* 样式 */
+}
+</code></pre>
+<h4>相邻兄弟选择器</h4>
+<p>相邻兄弟选择器用于选择特定元素的相邻兄弟元素。</p>
+<pre><code>元素A + 元素B {
+    /* 样式 */
+}
+</code></pre>
+<h4>属性选择器</h4>
+<p>属性选择器用于选择具有特定属性的元素。</p>
+<pre><code>元素[属性名=属性值] {
+    /* 样式 */
+}
+</code></pre>
+<h3>CSS样式</h3>
+<p>CSS样式用于设置网页元素的样式。</p>
+<h4>字体样式</h4>
+<p>字体样式用于设置字体。</p>
+<pre><code>font-family: 字体名称, 字体名称, ...;
+font-size: 字体大小;
+font-style: normal/italic/oblique;
+font-weight: normal/bold/bolder/lighter;
+font-variant: normal/small-caps;
+line-height: 行高;
+text-align: left/right/center/justify;
+text-decoration: none/underline/overline/line-through/blink;
+text-transform: none/capitalize/uppercase/lowercase;
+text-indent: 缩进距离;
+letter-spacing: 字符间距;
+word-spacing: 单词间距;
+color: 颜色;
+</code></pre>
+<h4>背景样式</h4>
+<p>背景样式用于设置背景。</p>
+<pre><code>background-color: 背景颜色;
+background-image: 背景图片路径;
+background-repeat: no-repeat/repeat/repeat-x/repeat-y;
+background-position: 背景位置;
+background-attachment: scroll/fixed/local;
+background-size: 背景大小;
+</code></pre>
+<h4>边框样式</h4>
+<p>边框样式用于设置边框。</p>
+<pre><code>border: 边框宽度 边框样式 边框颜色;
+border-width: 边框宽度;
+border-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+border-color: 边框颜色;
+border-top: 边框宽度 边框样式 边框颜色;
+border-right: 边框宽度 边框样式 边框颜色;
+border-bottom: 边框宽度 边框样式 边框颜色;
+border-left: 边框宽度 边框样式 边框颜色;
+border-top-width: 边框宽度;
+border-right-width: 边框宽度;
+border-bottom-width: 边框宽度;
+border-left-width: 边框宽度;
+border-top-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+border-right-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+border-bottom-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+border-left-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+border-top-color: 边框颜色;
+border-right-color: 边框颜色;
+border-bottom-color: 边框颜色;
+border-left-color: 边框颜色;
+border-collapse: collapse/separate;
+border-spacing: 边框间距;
+outline: 轮廓宽度 轮廓样式 轮廓颜色;
+outline-width: 轮廓宽度;
+outline-style: none/solid/dashed/dotted/double/groove/ridge/inset/outset;
+outline-color: 轮廓颜色;
+</code></pre>
+<h4>盒子模型样式</h4>
+<p>盒子模型样式用于设置盒子模型。</p>
+<pre><code>width: 宽度;
+height: 高度;
+margin: 外边距;
+margin-top: 上外边距;
+margin-right: 右外边距;
+margin-bottom: 下外边距;
+margin-left: 左外边距;
+padding: 内边距;
+padding-top: 上内边距;
+padding-right: 右内边距;
+padding-bottom: 下内边距;
+padding-left: 左内边距;
+border-radius: 圆角半径;
+box-shadow: 阴影水平偏移量 阴影垂直偏移量 阴影模糊半径 阴影扩展半径 阴影颜色;
+overflow: visible/hidden/scroll/auto;
+display: inline/block/inline-block/list-item/table/table-cell/table-row/none;
+position: static/relative/absolute/fixed;
+top: 上边距;
+right: 右边距;
+bottom: 下边距;
+left: 左边距;
+z-index: 层级;
+</code></pre>
+<h4>其他样式</h4>
+<p>其他样式用于设置其他样式。</p>
+<pre><code>cursor: pointer/auto/crosshair/default/pointer/move/e-resize/nw-resize/n-resize/se-resize/sw-resize/s-resize/w-resize/text/wait/help/progress;
+opacity: 透明度;
+visibility: visible/hidden/collapse;
+clear: none/left/right/both;
+content: 内容;
+quotes: 引号;
+counter-reset: 计数器名称;
+counter-increment: 计数器名称;
+nav-index: 导航序号;
+nav-up: 上一导航链接;
+nav-right: 下一导航链接;
+nav-down: 下一导航链接;
+nav-left: 上一导航链接;
+text-shadow: 水平偏移量 垂直偏移量 模糊半径 颜色;
+text-emphasis-color: 颜色;
+text-indent: 缩进距离;
+text-decoration-color: 颜色;
+</code></pre>
+<h2>JavaScript核心知识点</h2>
+<h3>JavaScript基础</h3>
+<h4>变量</h4>
+<p>变量用于存储数据，可以是任意类型。</p>
+<pre><code>var 变量名 = 值;
+let 变量名 = 值;
+const 变量名 = 值;
+</code></pre>
+<h4>条件语句</h4>
+<p>条件语句用于执行不同的代码块。</p>
+<pre><code>if (条件) {
+    // 代码块
+} else if (条件) {
+    // 代码块
+} else {
+    // 代码块
+}
+</code></pre>
+<h4>循环语句</h4>
+<p>循环语句用于重复执行代码块。</p>
+<pre><code>for (初始化; 条件; 迭代) {
+    // 代码块
+}
+for (var i = 0; i &lt; 10; i++) {
+    // 代码块
+}
+while (条件) {
+    // 代码块
+}
+do {
+    // 代码块
+} while (条件);
+</code></pre>
+<h4>函数</h4>
+<p>函数用于封装代码，可以重复使用。</p>
+<pre><code>function 函数名() {
+    // 代码块
+}
+函数名();
+</code></pre>
+<h4>事件处理</h4>
+<p>事件处理用于响应用户操作。</p>
+<pre><code>元素.addEventListener(&#39;事件类型&#39;, 函数);
+元素.removeEventListener(&#39;事件类型&#39;, 函数);
+</code></pre>
+<h4>JSON</h4>
+<p>JSON (JavaScript Object Notation) 是一种轻量级的数据交换格式。</p>
+<pre><code>var obj = {
+    &#39;属性名&#39;: &#39;值&#39;,
+    &#39;属性名&#39;: &#39;值&#39;,
+    &#39;属性名&#39;: &#39;值&#39;,
+};
+var json = JSON.stringify(obj);
+var obj = JSON.parse(json);
+</code></pre>
+<h3>JavaScript对象</h3>
+<p>JavaScript对象用于存储数据。</p>
+<h4>对象字面量</h4>
+<p>对象字面量用于创建对象。</p>
+<pre><code>var obj = {
+    &#39;属性名&#39;: &#39;值&#39;,
+    &#39;属性名&#39;: &#39;值&#39;,
+    &#39;属性名&#39;: &#39;值&#39;,
+};
+</code></pre>
+<h4>属性</h4>
+<p>属性用于获取或设置对象的值。</p>
+<pre><code>obj.属性名 = 值;
+var 值 = obj.属性名;
+</code></pre>
+<h4>方法</h4>
+<p>方法用于操作对象。</p>
+<pre><code>obj.方法名();
+</code></pre>
+<h4>原型</h4>
+<p>原型用于创建对象。</p>
+<pre><code>function 构造函数() {
+    this.属性名 = &#39;值&#39;;
+}
+构造函数.prototype.方法名 = function() {
+    // 代码块
+};
+var obj = new 构造函数();
+</code></pre>
+<h3>JavaScript数组</h3>
+<p>JavaScript数组用于存储一组数据。</p>
+<h4>创建数组</h4>
+<p>创建数组有两种方式。</p>
+<pre><code>var arr = new Array();
+var arr = [元素1, 元素2, 元素3];
+</code></pre>
+<h4>数组方法</h4>
+<p>数组方法用于操作数组。</p>
+<pre><code>arr.push(元素); // 尾部添加元素
+arr.unshift(元素); // 头部添加元素
+arr.pop(); // 尾部删除元素
+arr.shift(); // 头部删除元素
+arr.splice(起始索引, 删除个数, 新元素1, 新元素2, ...); // 插入/删除元素
+arr.indexOf(元素); // 返回元素的索引
+arr.lastIndexOf(元素); // 返回元素的最后一次出现的索引
+arr.sort(); // 排序
+arr.reverse(); // 反转
+arr.join(&#39;&#39; / &#39;&#39;); // 转换为字符串
+arr.slice(起始索引, 结束索引); // 切片
+</code></pre>
+<h3>JavaScript正则表达式</h3>
+<p>JavaScript正则表达式用于匹配文本。</p>
+<h4>创建正则表达式</h4>
+<p>创建正则表达式有两种方式。</p>
+<pre><code>var regex = /正则表达式/gi;
+var regex = new RegExp(&#39;正则表达式&#39;, &#39;gi&#39;);
+</code></pre>
+<h4>正则表达式方法</h4>
+<p>正则表达式方法用于匹配文本。</p>
+<pre><code>regex.test(文本); // 返回布尔值
+regex.exec(文本); // 返回匹配结果数组
+regex.match(文本); // 返回匹配结果数组
+regex.replace(文本, 新文本); // 替换文本
+regex.search(文本); // 返回匹配到的第一个位置
+</code></pre>
+<h4>函数定义</h4>
+<p>JavaScript中函数是一等公民，可以通过多种方式定义。</p>
+<pre><code>   function 函数名() {
+       // alert(&quot;Hello&quot;);
+   }
+   函数名();
+</code></pre>
+<h4>函数参数</h4>
+<p>JavaScript函数可以有多个参数。</p>
+<pre><code>// 显式类型转换：Number() parseInt() parseFloat() toString()
+// 前面一种是只能全为数字，后面两种是将开头为数字的部分转换（正负号除外）
+// document.write中的换行用&lt;br&gt; alert用\n
+// isFinite() 某数是否有限数值
+// isNaN()
+// escape() unescape()
+// eval()
+</code></pre>
+<h3>字符串操作</h3>
+<p>JavaScript提供了丰富的字符串操作方法。</p>
+<pre><code>var str = &#39;Hello World!&#39;;
+str.length;
+str.toLowerCase();
+str.toUpperCase();
+str.charAt(n);
+str.substring(左闭, 右开);
+str.replace(原字符, 新字符);
+str.replace(正则表达式, 新字符);
+str.split(&#39;分隔符&#39;)[n];
+str.indexOf(&#39;首次出现的下标位置&#39;);
+str.lastIndexOf(&#39;首次出现的下标位置&#39;);
+</code></pre>
+<h3>数组操作</h3>
+<p>JavaScript数组是动态的，可以包含不同类型的元素。</p>
+<pre><code>var array = new Array(); / [];
+array.slice(左开, 右闭);
+array.unshift();
+array.push();
+array.shift();
+array.pop();
+array.sort(up/down);
+array.reverse();
+array.join();
+str.split();
+</code></pre>
+<h3>日期和数学对象</h3>
+<p>JavaScript提供了日期和数学对象来处理时间和数值计算。</p>
+<pre><code>var oDate = new Date();
+getFullYear();
+getMonth();
+getDate();
+getHours();
+getMinutes();
+getSeconds();
+getDay();
+Math.floor(Math.random() * (m - n + 1)) + n;
+</code></pre>
+<h3>DOM操作</h3>
+<p>DOM (Document Object Model) 操作允许JavaScript动态修改网页内容。</p>
+<h4>DOM对象获取</h4>
+<pre><code>// DOM对象的获取：getElementById、getElementsByTagName、getElementsByClassName、getElementsByName、document.title、document.body
+// document.querySelector、document.querySelectorAll写法和CSS选择器一样
+</code></pre>
+<h4>DOM元素操作</h4>
+<pre><code>// 创建元素：document.createElement、document.createTextNode =&gt; appendChild、insertBefore、removeChild
+// 复制元素：obj.cloneNode(1/true: 复制子元素、0/false: 不复制子元素)
+// 替换元素：document.body.replaceChild
+// 删除元素：removeAttribute
+</code></pre>
+<h4>样式操作</h4>
+<pre><code>// 获取CS属性值：getComputedStyle + &#39;.attr&#39; / [&quot;attr&quot;] 可直接赋值修改属性值
+// getComputedSytle是计算后的样式，只有这个属性获得的对象才可以修改行内样式，上面的直接调用属性的方法属性只能修改标签中的内部样式
+// cssText属性 = CSS代码
+// 切换CSS样式一般是用JS直接修改标签的className
+</code></pre>
+<h4>节点关系</h4>
+<pre><code>// 查找父元素：.parentNode
+// 查找子元素：.childNodes、firstChild、lastChild 包含所有元素节点、文本节点等
+// 查找子元素：.children、firstElementChild、lastElementChild 只包含所有元素节点
+// .length 可返回类数组的长度
+// nodeType：1元素、2属性、3文本、8注释、9文档
+// 查找兄弟元素：previousSibling、nextSibling、previousElementSibling、nextElementSibling
+// 内部元素：innerHTML、内部文本：innerText
+</code></pre>
+<h3>事件处理</h3>
+<p>JavaScript通过事件处理机制响应用户交互。</p>
+<h4>事件类型</h4>
+<pre><code>// 鼠标事件：onclick、onmouseover、onmouseout、onmousedown、onmouseup、onmousemove
+// 键盘事件：onkeydown、onkeyup
+// 表单事件：onfocus、onblur、onselect选中文本框内容、onchange选择某一项 -&gt; 方法：focus()、select()
+// HTML5中的表单新增元素：placeholder，聚焦前空内容显示特定文本
+// 编辑事件：oncopy、onselectstart、oncontextmenu =&gt; 返回布尔值即可
+// 页面事件：onload、onbeforeunload
+</code></pre>
+<h4>事件绑定</h4>
+<pre><code>// 事件处理器：obj.onclick = function(){};
+// 绑定事件：addEventListener(type&quot;不带on的事件类型名&quot;, fn函数名, false事件冒泡); // 可为同一个元素添加多个相同的事件
+// 解除事件：removeEventListener
+// event对象（function(e)、e.）：type、keyCode、shiftKey、ctrlKey、altKey
+// this：调用this所在的函数的DOM对象
+</code></pre>
+<h3>window对象</h3>
+<p>window对象是浏览器的全局对象，提供了许多有用的方法和属性。</p>
+<pre><code>// window对象 下一级 document文档对象、location地址对象、navigator浏览器对象、history历史对象、screen屏幕对象
+// window对象的方法：alert、confirm、prompt、open、close、setTimeout、clearTimeout、setInterval、clearInterval
+</code></pre>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#前端</span><span class="post-tag">#笔记</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/win11-android.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: Win11 安卓子系统离线安装
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/spider-tutorial-simple.html">
+                        下一篇: 简易爬虫教程 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

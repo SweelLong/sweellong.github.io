@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# 实用代码分享 - 早期文章 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="基于.Net C#的句柄操作、内嵌资源、配置文件等实用开发技术">
+    <meta name="keywords" content="C# 实用代码分享, 早期文章, SweelLong, C#, 开发工具, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/csharp-tutorial.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="C# 实用代码分享 - 早期文章 | 浮华のloc">
+    <meta property="og:description" content="基于.Net C#的句柄操作、内嵌资源、配置文件等实用开发技术">
+    <meta property="og:url" content="https://blog.swiro.top/articles/csharp-tutorial.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="C# 实用代码分享 - 早期文章 | 浮华のloc">
+    <meta name="twitter:description" content="基于.Net C#的句柄操作、内嵌资源、配置文件等实用开发技术">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">C# 实用代码分享</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2020-10-04</span></span>
+                        <span class="post-category"><span id="article-category">早期文章</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">7862</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">27</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>1. 获取其他程序的句柄模拟键盘按键</h2>
+<pre><code>using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+namespace 命名空间
+{
+   internal class 类名
+   {
+       [DllImport(&quot;user32.dll&quot;)]
+       internal static extern int SetForegroundWindow(IntPtr ip);//获取窗口句柄
+       internal static void Main()
+       {
+           Process process = Process.GetProcessById(PID);
+           SetForegroundWindow(process.MainWindowHandle);
+           SendKeys.SendWait(&quot;&quot;);
+           // ^ = Ctrl
+           // % = Alt
+           // {按键 数字} = 按{按键}{数字}次
+       }
+   }
+}
+</code></pre>
+<h2>2. 内嵌类库加载（先将类库改为内嵌资源）</h2>
+<blockquote>
+<p>⚠️ 注意：需在 AssemblyInfo.cs 中添加资源语言配置</p>
+</blockquote>
+<pre><code>AppDomain.CurrentDomain.AssemblyResolve += (sender, args) =&gt;
+{
+   string name = &quot;程序的命名空间.文件夹名.&quot; + new AssemblyName(args.Name).Name + &quot;.dll&quot;;
+   var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);                
+   byte[] assData = new byte[stream.Length];
+   stream.Read(assData, 0, assData.Length);
+   return Assembly.Load(assData);
+}; 
+[assembly: NeutralResourcesLanguage(&quot;zh-CN&quot;, UltimateResourceFallbackLocation.MainAssembly)]
+</code></pre>
+<h2>3. 提取内嵌文件</h2>
+<pre><code>internal class Extract
+{
+   internal static void File(string fn, string of)
+   {
+       BufferedStream bs = null;
+       FileStream fs = null;
+       try
+       {
+         Assembly a = Assembly.GetExecutingAssembly();
+         bs = new BufferedStream(a.GetManifestResourceStream(fn));
+         fs = new FileStream(of, FileMode.Create, FileAccess.Write);
+         byte[] buffer = new byte[1024];
+         int length;
+         while ((length = bs.Read(buffer, 0, buffer.Length)) &gt; 0)
+         {
+           fs.Write(buffer, 0, length);
+         }
+         fs.Flush();
+       }
+       finally
+       {
+         if (fs != null) fs.Dispose();
+         if (bs != null) bs.Dispose();
+       }
+   }
+}
+</code></pre>
+<h2>4. 配置文件写法</h2>
+<details>
+<summary>INI 配置文件（不推荐）</summary>
+> ⚠️ 需要调用 kernel32.dll，安全性较差
+</details><details>
+<summary>JSON 配置文件（推荐）</summary><pre><code>// 读取配置
+internal static dynamic Read(string keywords)
+{
+   StreamReader sr = File.OpenText(&quot;config.json&quot;);
+   JsonTextReader jtr = new JsonTextReader(sr);
+   JObject jo = (JObject)JToken.ReadFrom(jtr);
+   dynamic value = (dynamic)jo[keywords];
+   sr.Dispose();
+   return value;
+}
+// 写入配置
+internal static void Write(string keywords, dynamic newVaelue)
+{
+   string str = File.ReadAllText(&quot;config.json&quot;);
+   dynamic jo = JsonConvert.DeserializeObject(str);
+   jo[keywords] = newVaelue;
+   File.WriteAllText(&quot;config.json&quot;, JsonConvert.SerializeObject(jo, Formatting.Indented));
+}
+</code></pre>
+<p>示例 config.json：</p>
+<pre><code>{
+&quot;对象名一&quot;: &quot;字符串&quot;,
+&quot;对象名二&quot;: 0,
+&quot;对象名三&quot;: false
+}
+</code></pre>
+</details><h2>5. 收集目录内指定格式文件</h2>
+<pre><code>using System;
+using System.IO;
+namespace MusicCollector
+{
+   public class MainClass
+   {
+       public static void Main()
+       {
+           Console.Write(&quot;请输入目录路径: \n&gt;&quot;);
+           string inputPath = Console.ReadLine();
+           string outputPath = inputPath + &quot;\\Output&quot;;
+           if (!Directory.Exists(outputPath)) Directory.CreateDirectory(outputPath);
+           
+           DirectoryInfo di = new DirectoryInfo(inputPath);
+           CollectFiles(di, outputPath);
+           Console.WriteLine(&quot;完成！&quot;);
+           Console.ReadKey();
+       }
+       private static void CollectFiles(DirectoryInfo dir, string output)
+       {
+           foreach (FileInfo file in dir.GetFiles())
+           {
+               if (file.Extension == &quot;.ogg&quot;)
+               {
+                   string destPath = Path.Combine(output, <p>正在加载文章内容...</p>quot;{dir.Name}{file.Extension}&quot;);
+                   if (File.Exists(destPath)) destPath = Path.Combine(output, <p>正在加载文章内容...</p>quot;{dir.Name}_new{file.Extension}&quot;);
+                   File.Copy(file.FullName, destPath);
+               }
+           }
+           foreach (DirectoryInfo subDir in dir.GetDirectories())
+           {
+               if (subDir.Name != &quot;Output&quot;) CollectFiles(subDir, output);
+           }
+       }
+   }
+}
+</code></pre>
+<h2>6. Hjson 配置文件</h2>
+<h3>6.1. 基本介绍</h3>
+<blockquote>
+<p><strong>说明：TML 1.4新版早已自动生成hjson文件，此教程Localizer.cs为早期教程的内容，现在无需编写，但不删除，仅供参考！</strong></p>
+</blockquote>
+<blockquote>
+<p>说明：TML 1.4新版早已自动生成hjson文件，此教程Localizer.cs为早期教程的内容，现在无需编写，但不删除，仅供参考！</p>
+</blockquote>
+<blockquote>
+<p>众所周知：语言是人类进行沟通交流的表达方式。它是人与人之间的一种交流方式，人们彼此的交往离不开语言。尽管通过图片、动作、表情等可以传递人们的思想，但是语言是其中最重要的，也是最方便的媒介。然而世界各地的人们所用的语言各不相同，彼此间直接交谈是困难的，甚至是不可能的。即使是同一种语言，还有不同的方言，其差别程度也不相同。有的方言可以基本上相互理解，有的差别极大。</p>
+</blockquote>
+<blockquote>
+<p> 我们早期的模组开发者早已意识到多语言的重要性，@SweelLong为主要语言文件编写者，并且随着tModLoader的不断更迭,早期使用本地化模组，依靠代码实现自制语言格式的json文件读取……</p>
+</blockquote>
+<blockquote>
+<p> TML 1.4的发布，TML-Team加入了新的本地化方案{*.hjson}，并提供了一系列的工具支持，使得开发者可以轻松的实现多语言支持。本教程将介绍HJSON的语法和用法。</p>
+</blockquote>
+<h3>6.2. 文件类型</h3>
+<blockquote>
+<p>我们早期的模组开发者早已意识到多语言的重要性，@SweelLong为主要语言文件编写者，并且随着tModLoader的不断更迭,早期使用本地化模组，依靠代码实现自制语言格式的json文件读取……</p>
+</blockquote>
+<blockquote>
+<p>TML 1.4的发布，TML-Team加入了新的本地化方案{*.hjson}，并提供了一系列的工具支持，使得开发者可以轻松的实现多语言支持。本教程将介绍HJSON的语法和用法。</p>
+</blockquote>
+<blockquote>
+<p>JSON 是我们平时使用非常频繁的数据格式，尤其在网络传输中非常受欢迎。大部分编程语言都支持这种格式。但是作为配置文件还是有些许不足，最主要的一点是缺乏注释（其他比如低信噪比其实还可以接受），所以在 JSON 的基础上衍生出了更方便的作为配置文件的格式 HJSON 。</p>
+</blockquote>
+<blockquote>
+<p>HJSON的写法毕竟还是多的，甚至可以直接模仿JSON的写法：</p>
+</blockquote>
+<pre><code>Xxx:
+{
+   Xx: &quot;x&quot;
+   Xxx:{
+     ...
+   }
+}
+</code></pre>
+<p>这里称：Xxx和xx为键名、x为键值。</p>
+<blockquote>
+<p>调用HJSON值的方式类似调用命名空间：</p>
+</blockquote>
+<blockquote>
+<p> 现在给定HJSON文件：</p>
+</blockquote>
+<pre><code>Mods:
+{
+   Terraria:
+   {
+      Name: &quot;Terraria&quot;
+      Description: &quot;一个生存类模组&quot;
+   }
+   tModLoader:
+   {
+      Name: &quot;tModLoader&quot;
+      Description: &quot;一个模组加载器&quot;
+   }
+}
+</code></pre>
+<blockquote>
+<p> 在C#中读取HJSON文件(键名的完全路径)：</p>
+</blockquote>
+<blockquote>
+<p>输出Terraria的描述：&gt;&gt;&gt; Mods.Terraria.Description</p>
+</blockquote>
+<blockquote>
+<p>输出结果：&quot;一个生存类模组&quot;</p>
+</blockquote>
+<h3>6.3. TML本地化方案介绍</h3>
+<pre><code>TML本地化方案：
+// You may find this .hjson file approach to translations easier for your mod.
+// 你会发现.hjson文件的方法让模组翻译更容易。
+// .hjson files contain translations for the language specified in the filename. (Make sure this file is UTF-8 encoded only.)
+// .hjson的文件夹名是指定的（确保文件编码只能为UTF-8）
+// The possible languages are: English (&quot;en-US&quot;), German (&quot;de-DE&quot;), Italian (&quot;it-IT&quot;), French (&quot;fr-FR&quot;), Spanish (&quot;es-ES&quot;), Russian (&quot;ru-RU&quot;), Chinese (&quot;zh-Hans&quot;), Portuguese (&quot;pt-BR&quot;), and Polish (&quot;pl-PL&quot;)
+// 可能的语言是（引号内为指定的文件名）：英语(&quot;en-US&quot;), 德语(&quot;de-DE&quot;), 意大利语(&quot;it-IT&quot;), 法语(&quot;fr-FR&quot;), 西班牙语(&quot;es-ES&quot;), 俄语(&quot;ru-RU&quot;), 汉语(&quot;zh-Hans&quot;), 葡萄牙语(&quot;pt-BR&quot;), 波兰语(&quot;pl-PL&quot;)
+// We have organized these files in a folder called Localization. A single file per language makes it extremely easy to to integrate and maintain translations.
+// 我们将这些文件组织在一个名为本地化的文件夹中。每种语言只有一个文件，因此非常容易整理和维护翻译。
+// Each translation entry in .hjson files contains a key and a value. The key is determined following the rules of JSON [https://www.w3schools.com/js/js_json_syntax.asp]
+// 每个翻译条目.hjson文件都包含一个键名和一个键值。键是根据JSON的规则确定的[https://www.w3schools.com/js/js_json_syntax.asp]
+// The Key automatically inherits &quot;Mods.ModNameHere.&quot;, which is useful to know if you want to use substitutions (as seen in the Paper Airplane example) or use Language.GetTextValue or Network text.
+// 键自动继承&quot;Mods.模组名&quot;，如果您想使用代码设置语言或使用Language.GetTextValu或网络文本是非常有用的。
+// The following are the currently autogenerated keys: ItemName, ItemTooltip, BuffName, BuffDescription, ProjectileName, NPCName, MapObject, and Prefix
+// 这些键是自动继承的（开发组要求不使用自动键，可忽略）：ItemName, ItemTooltip, BuffName, BuffDescription, ProjectileName, NPCName, MapObject, and Prefix
+</code></pre>
+<h3>6.4. Localizer.cs</h3>
+<pre><code>/// &lt;summary&gt;
+/// Items/Weapons文件夹专用键
+/// &lt;/summary&gt;
+/// &lt;param name=&quot;keyName&quot;&gt;&lt;/param&gt;
+/// &lt;returns&gt;&lt;/returns&gt;
+internal static string WeaponsText(string keyName) =&gt; Language.GetTextValue(&quot;Mods.InterspaceMod.Weapons.{0}&quot;, keyName);
+根据第二行，我们发现这个方法允许Weapons文件夹下的类调用语言文本：
+查阅语言文件（如zh-Hans.hjson）：如果要调用
+Weapons:
+{
+    InterspaceSword: &quot;星际天河之刃&quot;
+}
+直接调用：Language.GetTextValue(&quot;Mods.InterspaceMod.Weapons.InterspaceSword&quot;);
+方法调用：WeaponsText(&quot;InterspaceSword&quot;);
+对于Armors键里有多层，则可以这样写：
+ArmorsText(&quot;InterspaceArmors.Head&quot;);
+Language.GetTextValue(&quot;Mods.InterspaceMod.Armors.InterspaceArmors.Head&quot;);
+</code></pre>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#C#</span><span class="post-tag">#开发工具</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/uos-server-utm-notes.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: 统信 UOS Server 20 教育版踩坑笔记
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/network-tutorial.html">
+                        下一篇: 游戏联机全方案 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

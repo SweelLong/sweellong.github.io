@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win11 安卓子系统离线安装 - 早期文章 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="离线包下载地址与安装步骤图文指南，过时的教程内容，现在可能并不适用">
+    <meta name="keywords" content="Win11 安卓子系统离线安装, 早期文章, SweelLong, Win11, 安卓子系统, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/win11-android.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Win11 安卓子系统离线安装 - 早期文章 | 浮华のloc">
+    <meta property="og:description" content="离线包下载地址与安装步骤图文指南，过时的教程内容，现在可能并不适用">
+    <meta property="og:url" content="https://blog.swiro.top/articles/win11-android.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Win11 安卓子系统离线安装 - 早期文章 | 浮华のloc">
+    <meta name="twitter:description" content="离线包下载地址与安装步骤图文指南，过时的教程内容，现在可能并不适用">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">Win11 安卓子系统离线安装</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2021-07-29</span></span>
+                        <span class="post-category"><span id="article-category">早期文章</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">717</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">3</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>一、下载离线安装包</h2>
+<ol>
+<li>打开 <a href="https://www.microsoft.com/store/productId/9P3395VX91NR">Microsoft Store 离线包获取工具</a></li>
+<li>输入应用商店链接：<code>https://www.microsoft.com/store/productId/9P3395VX91NR</code></li>
+<li>选择 <strong>Slow</strong> 通道，找到以下文件：</li>
+</ol>
+<div class="code-block">
+MicrosoftCorporationII.WindowsSubsystemForAndroid_xxx_neutral~xxx.msixbundle
+</div><p>✅ 提示：文件大小约 1.5GB，下载可能需要较长时间</p>
+<h2>二、安装步骤</h2>
+<ol>
+<li>启用Windows功能&quot;虚拟机平台&quot;和&quot;适用于Linux的Windows子系统&quot;：</li>
+</ol>
+<div class="code-block">
+<pre>
+// 以管理员身份打开PowerShell
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+</pre>
+</div><ol start="2">
+<li>安装下载的 <code>.msixbundle</code> 文件（双击即可，需允许来自未知来源的应用）</li>
+<li>安装完成后在开始菜单找到&quot;Windows 安卓子系统&quot;并启动</li>
+</ol>
+<h2>三、常见问题</h2>
+<details>
+<summary>Q：安装时提示"此应用无法在你的设备上运行"</summary>
+<p>A：确保电脑支持虚拟化技术（VT-x/AMD-V）并在BIOS中启用</p>
+</details><details>
+<summary>Q：无法联网</summary>
+<p>A：在子系统设置中启用"共享主机网络"，或重启电脑后尝试</p>
+</details><h2>附：官方文档链接</h2>
+<p><a href="https://docs.microsoft.com/zh-cn/windows/android/android-subsystem-for-windows">Windows 安卓子系统官方文档</a></p>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#Win11</span><span class="post-tag">#安卓子系统</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/network-tutorial.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: 游戏联机全方案
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/html-css-js-note.html">
+                        下一篇: 前端学习笔记 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

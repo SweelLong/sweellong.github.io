@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易爬虫教程 - 有感记录 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="Python 爬虫基础入门教程，不考虑异常情况，适合初学者">
+    <meta name="keywords" content="简易爬虫教程, 有感记录, SweelLong, Python, 爬虫, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/spider-tutorial-simple.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="简易爬虫教程 - 有感记录 | 浮华のloc">
+    <meta property="og:description" content="Python 爬虫基础入门教程，不考虑异常情况，适合初学者">
+    <meta property="og:url" content="https://blog.swiro.top/articles/spider-tutorial-simple.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="简易爬虫教程 - 有感记录 | 浮华のloc">
+    <meta name="twitter:description" content="Python 爬虫基础入门教程，不考虑异常情况，适合初学者">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">简易爬虫教程</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2025-05-27</span></span>
+                        <span class="post-category"><span id="article-category">有感记录</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">3019</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">11</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>目标</h2>
+<p>✅ 爬取中国工程院官网的院士简介<br>✅ 爬取院士肖像<br>✅ 爬取院士简介<br>✅ 下载所有院士的肖像和简介</p>
+<h2>背景</h2>
+<p>在学习爬虫的过程中，我们需要一个简单的爬虫教程来帮助我们快速入门。本文将以中国工程院官网为例，介绍如何使用Python编写一个简单的爬虫程序，爬取院士的肖像和简介。</p>
+<p>中国工程院官网是一个提供院士信息和科研成果的网站，包含了大量的院士肖像和简介。我们可以通过爬虫技术，自动化地获取这些信息，并保存到本地。</p>
+<h2>准备工作</h2>
+<ol>
+<li>安装python库os、requests、beautifulsoup4</li>
+</ol>
+<pre><code class="language-zsh">pip install os requests beautifulsoup4
+</code></pre>
+<p>2.掌握基本的python的语法和HTML标签的结构。</p>
+<h2>步骤</h2>
+<ol>
+<li>打开浏览器，输入目标网站的<a href="https://www.cae.cn/cae/html/main/col48/column_48_1.html">地址</a>，按F12打开开发者工具，分析页面元素。</li>
+</ol>
+<p><img src="./docs/img/spider-tutorial-simple/01.png" alt="01"></p>
+<ol start="2">
+<li>通过开发者工具定位元素可发现，在全体院士名单这里有多个超链接，均位于无序列表标签下的属于name_list类的列表项下的超链接标签，该标签居于href属性，储存对应院士页面的相对网页地址和院士姓名。</li>
+</ol>
+<p><img src="./docs/img/spider-tutorial-simple/02.png" alt="02"></p>
+<p><img src="./docs/img/spider-tutorial-simple/03.png" alt="03"></p>
+<ol start="3">
+<li>编写爬虫代码，先输入目标网站的url，并用requests库获取网页内容，再利用beautifulsoup4库解析网页内容，提取院士姓名和链接地址。</li>
+</ol>
+<pre><code class="language-python">import requests
+from bs4 import BeautifulSoup
+url = &quot;https://www.cae.cn/cae/html/main/col48/column_48_1.html&quot;
+soup = BeautifulSoup(requests.get(url).content, &quot;html.parser&quot;)
+</code></pre>
+<ol start="4">
+<li>将超链接标签的内容提取出来，并将其链接地址和院士姓名组成元组，存入列表。</li>
+</ol>
+<pre><code class="language-python">links = [(i.get_text(strip=True), base_url + i.get(&quot;href&quot;)) for i in soup.select(&quot;.name_list a&quot;)]
+</code></pre>
+<ol start="5">
+<li>输入以下代码，遍历所有院士的姓名和链接地址，并下载其肖像和简介。</li>
+</ol>
+<pre><code class="language-python">import os
+for name, link in links:
+    print(f&quot;\n正在读取{name}院士的网页信息：&quot;)
+    whoSoup = BeautifulSoup(requests.get(link).content, &quot;html.parser&quot;)
+    img_url = base_url + whoSoup.select_one(&quot;.info_img img&quot;).get(&quot;src&quot;)
+    img_path = f&quot;{target_dir}\\{name}.jpg&quot;
+    with open(img_path, &quot;wb&quot;) as f:
+        f.write(requests.get(img_url).content)
+    print(&quot;肖像已导出&quot;)
+    intro_text = &quot;\n&quot;.join([i.get_text(strip=True) for i in whoSoup.select(&quot;.intro p&quot;)])
+    intro_path = f&quot;{target_dir}\\{name}.txt&quot;
+    with open(intro_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(intro_text)
+    print(&quot;简介已导出&quot;)
+</code></pre>
+<ol start="6">
+<li>运行代码，等待下载完成。</li>
+</ol>
+<h2>效果展示</h2>
+<p>✅ 确保存在python库os、requests、beautifulsoup4</p>
+<pre><code class="language-python">import os
+import requests
+from bs4 import BeautifulSoup
+target_dir = &quot;院士简介&quot;
+if not os.path.exists(target_dir):
+    os.makedirs(target_dir)
+url = &quot;https://www.cae.cn/cae/html/main/col48/column_48_1.html&quot;
+base_url = &quot;https://www.cae.cn&quot;
+soup = BeautifulSoup(requests.get(url).content, &quot;html.parser&quot;)
+links = [(i.get_text(strip=True), base_url + i.get(&quot;href&quot;)) for i in soup.select(&quot;.name_list a&quot;)]
+for name, link in links:
+    print(f&quot;\n正在读取{name}院士的网页信息：&quot;)
+    whoSoup = BeautifulSoup(requests.get(link).content, &quot;html.parser&quot;)
+    img_url = base_url + whoSoup.select_one(&quot;.info_img img&quot;).get(&quot;src&quot;)
+    img_path = f&quot;{target_dir}\\{name}.jpg&quot;
+    with open(img_path, &quot;wb&quot;) as f:
+        f.write(requests.get(img_url).content)
+    print(&quot;肖像已导出&quot;)
+    intro_text = &quot;\n&quot;.join([i.get_text(strip=True) for i in whoSoup.select(&quot;.intro p&quot;)])
+    intro_path = f&quot;{target_dir}\\{name}.txt&quot;
+    with open(intro_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(intro_text)
+    print(&quot;简介已导出&quot;)
+</code></pre>
+<p><img src="./docs/img/spider-tutorial-simple/04.png" alt="04"></p>
+<p><img src="./docs/img/spider-tutorial-simple/05.png" alt="05"></p>
+<h2>总结</h2>
+<p>爬虫的基本原理是模拟浏览器的行为，通过HTTP请求获取网页内容，并解析网页内容，提取所需信息。本文以爬取院士简介和肖像为例，介绍了爬虫的基本流程和代码实现。爬虫的应用场景有很多，如数据分析、数据挖掘、信息采集、网络监控、网络安全、信息推送等。希望本文能帮助到读者。</p>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#Python</span><span class="post-tag">#爬虫</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/html-css-js-note.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: 前端学习笔记
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/image-compress-tutorial.html">
+                        下一篇: Python PIL库实现图片批量压缩 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

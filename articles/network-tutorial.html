@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏联机全方案 - 早期文章 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="端口映射、云服务器、内网穿透、异地组网等联机技术详解">
+    <meta name="keywords" content="游戏联机全方案, 早期文章, SweelLong, 网络, 游戏开服, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/network-tutorial.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="游戏联机全方案 - 早期文章 | 浮华のloc">
+    <meta property="og:description" content="端口映射、云服务器、内网穿透、异地组网等联机技术详解">
+    <meta property="og:url" content="https://blog.swiro.top/articles/network-tutorial.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="游戏联机全方案 - 早期文章 | 浮华のloc">
+    <meta name="twitter:description" content="端口映射、云服务器、内网穿透、异地组网等联机技术详解">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">游戏联机全方案</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2020-10-05</span></span>
+                        <span class="post-category"><span id="article-category">早期文章</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">736</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">3</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>一、端口映射（IPv4 环境）</h2>
+<blockquote>
+<p>⚠️ 需先确认拥有公网IP，IPv6环境可能不适用</p>
+</blockquote>
+<h3>操作步骤</h3>
+<ol>
+<li>进入路由器管理页面（通常为 <code>http://192.168.0.1</code> 或 <code>http://192.168.1.1</code>）</li>
+<li>绑定本机局域网IP与MAC地址（可选，避免IP变动）</li>
+<li>设置虚拟服务器（端口转发）：</li>
+</ol>
+<p><img src="./docs/img/network-tutorial/01.png" alt="01"></p>
+<pre><code class="language-text">   示例配置：(以游戏Terraria为例)
+   - 协议：TCP/UDP
+   - 外部端口：7777（游戏端口）
+   - 内部端口：7777（游戏端口）
+   - 内部IP：192.168.0.112（本机局域网IP）
+</code></pre>
+<p>✅ 完成后可通过<a href="https://www.ipip.net">IP查询网站</a>获取公网IP进行连接</p>
+<h2>二、租用云服务器（以华为云为例）</h2>
+<h3>操作流程</h3>
+<ol>
+<li>购买Windows Server系统云服务器</li>
+<li>在控制台开放入站规则（如开放7777端口）</li>
+</ol>
+<p><img src="./docs/img/network-tutorial/02.png" alt="02"></p>
+<p><img src="./docs/img/network-tutorial/03.png" alt="03"></p>
+<ol start="3">
+<li>通过远程桌面连接服务器</li>
+</ol>
+<p><img src="./docs/img/network-tutorial/04.png" alt="04"></p>
+<p><img src="./docs/img/network-tutorial/05.png" alt="05"></p>
+<ol start="4">
+<li>创建游戏目录并放置服务端文件：</li>
+</ol>
+<p><img src="./docs/img/network-tutorial/06.png" alt="06"></p>
+<p><img src="./docs/img/network-tutorial/07.png" alt="07"></p>
+<pre><code class="language-text">   目录结构：
+   Server/
+   ├─ TerrariaServer.exe
+   ├─ tModLoaderServer.exe（如需模组）
+   └─ Worlds/（存放地图文件）
+</code></pre>
+<p>✅ 连接方式：游戏内输入<code>公网IP:7777</code></p>
+<h2>三、内网穿透（推荐SakuraFrp）</h2>
+<ol>
+<li>下载并安装SakuraFrp客户端</li>
+<li>创建隧道：<ul>
+<li>协议：TCP</li>
+<li>本地端口：7777</li>
+<li>远程端口：随机或自定义</li>
+</ul>
+</li>
+<li>启动隧道后使用生成的域名/IP连接</li>
+</ol>
+<blockquote>
+<p>⚠️ 免费版可能有流量限制，适合临时联机</p>
+</blockquote>
+<h2>四、游侠对战平台（推荐游侠对战）【实质：异地组网】</h2>
+<ol>
+<li>安装游侠对战平台并绑定游戏路径</li>
+<li>启动平台内的游戏联机功能</li>
+<li>通过平台房间系统加入游戏</li>
+</ol>
+<p>✅ 优势：无需公网IP，适合新手快速联机</p>
+<h2>附：联机流程图</h2>
+<p><img src="./docs/img/network-tutorial/08.png" alt="08"></p>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#网络</span><span class="post-tag">#游戏开服</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/csharp-tutorial.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: C# 实用代码分享
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/win11-android.html">
+                        下一篇: Win11 安卓子系统离线安装 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

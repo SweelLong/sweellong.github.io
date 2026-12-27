@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【已加密】Arcaea 逆向 - 算法篇 - Arcaea逆向 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="以各种手段探究服务器API的加密算法，并给出暴力搜索算法的设计思路。">
+    <meta name="keywords" content="【已加密】Arcaea 逆向 - 算法篇, Arcaea逆向, SweelLong, ARM 汇编, 逆向工程, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/arcaea-reverse-tutorial-arcapi.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="【已加密】Arcaea 逆向 - 算法篇 - Arcaea逆向 | 浮华のloc">
+    <meta property="og:description" content="以各种手段探究服务器API的加密算法，并给出暴力搜索算法的设计思路。">
+    <meta property="og:url" content="https://blog.swiro.top/articles/arcaea-reverse-tutorial-arcapi.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="【已加密】Arcaea 逆向 - 算法篇 - Arcaea逆向 | 浮华のloc">
+    <meta name="twitter:description" content="以各种手段探究服务器API的加密算法，并给出暴力搜索算法的设计思路。">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">【已加密】Arcaea 逆向 - 算法篇</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2026-03-11</span></span>
+                        <span class="post-category"><span id="article-category">Arcaea逆向</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">151</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">1</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    
+        <div class="encrypted-content">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>这是一篇加密文章</h3>
+            <p class="encrypted-summary">以各种手段探究服务器API的加密算法，并给出暴力搜索算法的设计思路。</p>
+            <h5>仅供 <a style="color: #1be7bb;" onclick="alert('NulCorePivot Team 是一个以技术研究为核心的团队，旨在研究并探索编程开发和逆向工程等方向，也欢迎对技术有兴趣的朋友加入。')">NulCorePivot Team</a> 成员查看<br>请勿泄露给他人</h5>
+            <div class="password-input">
+                <input type="password" id="password-input" placeholder="输入密码..." autocomplete="off">
+                <button onclick="decryptArticleContent()" class="btn btn-primary">解密文章</button>
+            </div>
+            <div id="decrypted-content" style="display: none;"></div>
+            <div id="decrypt-error" class="error-message" style="display: none; color: #dc3545; margin-top: 1rem;"></div>
+        </div>
+    
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#ARM 汇编</span><span class="post-tag">#逆向工程</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/macos-lldb-dynamic-debugging.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: 初探macOS移动端lldb动态调试
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/caddy-reverse-proxy.html">
+                        下一篇: macOS 本地反向代理持久化教程 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统信 UOS Server 20 教育版踩坑笔记 - 有感记录 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="在 Apple Silicon Mac 上使用 UTM 安装统信 UOS Server 20 教育版（1070e ARM64）时，解决安装引导回退、磁盘空间识别异常与重启后再次进入安装器等问题。">
+    <meta name="keywords" content="统信 UOS Server 20 教育版踩坑笔记, 有感记录, sylker, UOS, Apple Silicon, UTM, 虚拟机, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/uos-server-utm-notes.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="统信 UOS Server 20 教育版踩坑笔记 - 有感记录 | 浮华のloc">
+    <meta property="og:description" content="在 Apple Silicon Mac 上使用 UTM 安装统信 UOS Server 20 教育版（1070e ARM64）时，解决安装引导回退、磁盘空间识别异常与重启后再次进入安装器等问题。">
+    <meta property="og:url" content="https://blog.swiro.top/articles/uos-server-utm-notes.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="统信 UOS Server 20 教育版踩坑笔记 - 有感记录 | 浮华のloc">
+    <meta name="twitter:description" content="在 Apple Silicon Mac 上使用 UTM 安装统信 UOS Server 20 教育版（1070e ARM64）时，解决安装引导回退、磁盘空间识别异常与重启后再次进入安装器等问题。">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">统信 UOS Server 20 教育版踩坑笔记</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2026-08-16</span></span>
+                        <span class="post-category"><span id="article-category">有感记录</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">1555</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">6</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: sylker</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>环境与镜像选择</h2>
+<p>近几年不少比赛开始要求在国产操作系统上完成任务。最近正好需要安装统信服务器操作系统教育版，于是记录一下在虚拟机中安装时遇到的问题和解决方法。</p>
+<ul>
+<li>宿主平台：Apple Silicon Mac（ARM64）</li>
+<li>目标系统：统信服务器操作系统（教育版）V20（1070e）</li>
+<li>虚拟平台：UTM</li>
+</ul>
+<p>镜像可在 <a href="https://www.chinauos.com/resource/download-server-education">统信 UOS Server Education 下载页</a> 获取。由于宿主机是 ARM64 架构，这里选择 ARM64 版本的 1070e 镜像；其内核基于 OpenEuler，且符合比赛环境要求。</p>
+<p>一开始尝试过 VMware Fusion，但它与熟悉的 VMware Workstation Pro 差异较大：选择镜像后会直接打开镜像，没有其他操作入口，部分虚拟机设置也不容易找到。最终改用 Apple 平台上的开源虚拟机 UTM，配置过程更直观。</p>
+<p><img src="./docs/img/uos-server-utm-notes/01.png" alt="01"></p>
+<h2>安装引导界面无法继续</h2>
+<p>创建 ARM64 虚拟机后，容易因为宿主机与客体机同为 ARM64，默认开启虚拟化技术。UEFI 启动 ISO 后，安装器会停在 <code>Install UOS Server 20 Education (Graphic)</code>：点击下一步时短暂黑屏，随后又回到原页面，无法继续安装。</p>
+<p>解决方法是关闭 UTM 的 <strong>使用 Hypervisor</strong> 选项，然后重新启动虚拟机。该选项位于虚拟机设置的「QEMU」页。</p>
+<p><img src="./docs/img/uos-server-utm-notes/02.png" alt="02"></p>
+<h2>DNF / gdk-pixbuf2 致命错误</h2>
+<p>完成基本配置后，系统安装接近结束时可能报出以下错误：</p>
+<pre><code>安装时出现以下错误。这是个致命错误，安装将中止。
+
+DNF error: Error in &lt;unknown&gt; scriptlet in rpm package gdk-pixbuf2
+</code></pre>
+<p>一开始尝试过关闭 UEFI 等方式，但都没有效果。真正的原因是安装器没有正确识别虚拟磁盘空间：虽然虚拟机分配了 64 GB，进入安装引导页的「系统 → 安装目的地」后，却显示 <code>vda / 1.97 MiB 空闲</code>。</p>
+<p>这并不是磁盘真的只剩下 1.97 MiB，而是 VirtIO 磁盘驱动器兼容性导致的识别异常。解决步骤如下：</p>
+<ol>
+<li>关闭虚拟机，打开 UTM 设置。</li>
+<li>在「驱动器」中删除原来的 VirtIO 驱动器。</li>
+<li>新建一个磁盘映像，接口选择 <strong>NVMe</strong>，并分配足够容量（本次使用 32 GB）。</li>
+<li>重新进入安装器，确认「安装目的地」显示正常容量后继续安装。</li>
+</ol>
+<p><img src="./docs/img/uos-server-utm-notes/03.png" alt="03"></p>
+<p>改用 NVMe 后，安装可以正常完成。截图中显示的磁盘实际占用约 8.8 GB，说明系统已写入虚拟磁盘。</p>
+<h2>重启后又回到安装器</h2>
+<p>安装完成并重启后，如果又回到了安装引导页面，不必急着重新安装。此时通常是 ISO 仍作为 USB 驱动器挂载，固件再次从安装介质启动。</p>
+<p>回到 UTM 设置，将挂载 ISO 的 USB 驱动器删除或卸载，再启动虚拟机即可从已安装的系统进入桌面。</p>
+<p><img src="./docs/img/uos-server-utm-notes/04.png" alt="04"></p>
+<h2>关于 SDEI watchdog 提示</h2>
+<p>启动时还可能看到如下提示：</p>
+<pre><code>SDEI MMI watchdog: Bind interrupt failed. Firmware may not support SDEI
+</code></pre>
+<p>这在本次环境中不是致命问题，稍作等待即可继续启动。若系统能正常进入桌面，可暂时忽略该提示。</p>
+<h2>最终配置小结</h2>
+<ul>
+<li>使用与宿主机一致的 ARM64 镜像。</li>
+<li>UTM 中关闭「使用 Hypervisor」，避免图形安装器循环回退。</li>
+<li>系统盘优先使用 NVMe 接口；VirtIO 可能导致安装器把大容量磁盘识别为极小空间。</li>
+<li>首次安装完成后卸载 ISO，避免重启时再次进入安装器。</li>
+</ul>
+<p>按上述配置，统信 UOS Server 20 教育版可以在 Apple Silicon Mac 的 UTM 中正常安装并启动。</p>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#UOS</span><span class="post-tag">#Apple Silicon</span><span class="post-tag">#UTM</span><span class="post-tag">#虚拟机</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-next">
+                    <a href="articles/csharp-tutorial.html">
+                        下一篇: C# 实用代码分享 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

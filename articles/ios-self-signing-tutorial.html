@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple 端自签教程（iOS、iPadOS） - 有感记录 | 浮华のloc</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/article--hoGgqSY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+  <link rel="stylesheet" crossorigin href="./assets/article-BprS0bA7.css">
+    <meta name="description" content="iOS IPA 自签教程，详解 Apple ID 签名原理与 Sideloadly、爱思助手、SideStore 签名步骤，包括 LiveContainer/JIT 开启说明。">
+    <meta name="keywords" content="Apple 端自签教程（iOS、iPadOS）, 有感记录, SweelLong, iOS, IPA签名, 浮华のloc, NulCorePivot, NulCorePivot Team, 技术知识库, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/articles/ios-self-signing-tutorial.html">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Apple 端自签教程（iOS、iPadOS） - 有感记录 | 浮华のloc">
+    <meta property="og:description" content="iOS IPA 自签教程，详解 Apple ID 签名原理与 Sideloadly、爱思助手、SideStore 签名步骤，包括 LiveContainer/JIT 开启说明。">
+    <meta property="og:url" content="https://blog.swiro.top/articles/ios-self-signing-tutorial.html">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Apple 端自签教程（iOS、iPadOS） - 有感记录 | 浮华のloc">
+    <meta name="twitter:description" content="iOS IPA 自签教程，详解 Apple ID 签名原理与 Sideloadly、爱思助手、SideStore 签名步骤，包括 LiveContainer/JIT 开启说明。">
+</head>
+
+<body data-static-article="true">
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="./index.html" class="nav-link">首页</a>
+            <a href="./index.html#archive" class="nav-link">归档</a>
+            <a href="./index.html#links" class="nav-link">链接</a>
+            <a href="./index.html#library" class="nav-link">文库</a>
+            <a href="./index.html#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <a href="index.html"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="article-toc" id="article-toc">
+        <div class="toc-container">
+            <h3><i class="fas fa-list"></i> 目录</h3>
+            <div id="toc-content"></div>
+        </div>
+        <div class="toc-toggle-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    </div>
+
+    <div class="article-main-content">
+        <div class="article-content-wrapper">
+            <div class="article-container" id="article-container">
+                <a href="index.html" class="article-back">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+                <header class="article-header">
+                    <h1 class="article-title" id="article-title">Apple 端自签教程（iOS、iPadOS）</h1>
+                    <div class="article-meta">
+                        <span class="post-date"><i class="fas fa-calendar"></i> <span id="article-date">2026-07-09</span></span>
+                        <span class="post-category"><span id="article-category">有感记录</span></span>
+                        <span><i class="fas fa-font"></i> <span id="article-words">3497</span> 字</span>
+                        <span><i class="fas fa-clock"></i> <span id="article-time">12</span> 分钟</span>
+                    </div>
+                    <div class="article-author">
+                        <span class="post-author"><i class="fas fa-user"></i> <span id="article-author">作者: SweelLong</span></span>
+                    </div>
+                </header>
+
+                <div class="article-content" id="article-content">
+                    <h2>一、IPA 文件是什么？</h2>
+<p>IPA（iOS App Store Package）是 iOS 应用的安装包格式，类似 Android 端的 APK。它本质上是一个压缩包，内部包含应用代码、资源文件、图标、配置文件和签名信息等内容。</p>
+<p>在正常情况下，iOS 应用会通过 App Store 安装；如果是测试包、内部包或未上架应用，就需要通过签名工具将 IPA 安装到 iPhone 或 iPad 上。</p>
+<h2>二、签名机制及其必要性</h2>
+<p>签名是苹果用来确认应用来源和完整性的安全机制。简单来说，设备安装应用时会检查这个应用是否来自可信证书，并确认应用内容没有被篡改。</p>
+<p>签名流程主要包含三个环节：</p>
+<ul>
+<li>获取证书：开发者通过 Apple Developer Program 或 Apple ID 生成签名所需的证书。</li>
+<li>哈希校验：签名工具会对应用内容生成校验值，并把它写入安装包。</li>
+<li>设备验证：设备安装和启动应用时，会验证证书与应用内容是否匹配。</li>
+</ul>
+<p>如果签名无效、证书过期或设备不信任证书，应用就无法正常安装或启动。这并非多此一举，而是出于以下四个核心目的：</p>
+<ul>
+<li>确认应用来源：设备可以判断应用是否来自可信账号或可信证书，确保来源可追溯。</li>
+<li>防止内容篡改：安装包一旦被修改，签名校验就会失败，从而阻止恶意篡改。</li>
+<li>限制分发范围：不同签名方式（如个人证书、企业证书、App Store 分发）对应不同的设备数量、有效期和分发权限，便于苹果管控。</li>
+<li>保证系统兼容：安装时还会检查应用与当前设备、系统版本是否匹配，避免不兼容应用运行。</li>
+</ul>
+<p>通过这一机制，苹果在保障用户安全的同时，也维护了生态的有序分发。</p>
+<h2>三、Apple ID 自签的特点</h2>
+<p>Apple ID 自签是指使用个人 Apple ID 对 IPA 进行签名。它常用于个人测试、临时安装或内部验证，成本低，也不需要越狱。</p>
+<ul>
+<li>成本低：普通 Apple ID 无需购买开发者账号。缺点是有效期较短。</li>
+<li>不需要越狱：签名后的应用可直接安装。不引入越狱带来的风险。</li>
+<li>适合轻量场景：未上架应用临时安装。少量设备的内部测试。</li>
+</ul>
+<h2>四、常见签名方式对比</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>适用场景</th>
+<th>优势</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Apple ID 自签</td>
+<td>个人测试、临时安装</td>
+<td>免费、简单、无需越狱</td>
+<td>有效期短且应用数量有限</td>
+</tr>
+<tr>
+<td>企业签名</td>
+<td>企业内部应用分发</td>
+<td>无需 App Store 审核</td>
+<td>证书容易被滥用和吊销</td>
+</tr>
+<tr>
+<td>超级签名</td>
+<td>小范围商业分发</td>
+<td>自动化程度高</td>
+<td>成本较高，依赖第三方服务</td>
+</tr>
+<tr>
+<td>App Store 签名</td>
+<td>正式公开分发</td>
+<td>稳定、可信、面向所有用户</td>
+<td>需要审核，规则限制更多</td>
+</tr>
+</tbody></table>
+<h2>五、注意事项</h2>
+<ol>
+<li>时间限制：普通 Apple ID 自签应用通常 7 天后需要续签。</li>
+<li>数量限制：个人账号可安装和管理的应用数量有限。</li>
+<li>账号风险：不要用主力 Apple ID 签来源不明的 IPA。</li>
+<li>合规风险：自签仅适合学习、测试和个人使用，不建议用于商业分发。</li>
+</ol>
+<h2>六、签名教程</h2>
+<ul>
+<li>本文只介绍 Apple ID 自签方式，企业签名、越狱安装不展开。</li>
+<li>iOS 14.0-17.0 设备可通过巨魔商店跳过传统签名限制。</li>
+<li>除巨魔商店、越狱外，常规自签首次配置通常需要电脑参与。</li>
+<li>每设备自签只能装 3 个应用(对于 iOS 17.0～18.7.1、26.0.x「除 M5、A19 芯片外」版本，可尝试 <a href="https://github.com/rooootdev/lara">lara</a> 破限)。</li>
+<li>如果系统要求开启开发者模式，进入 <strong>设置-隐私与安全性-开发者模式</strong>，勾选后重启设备即可。</li>
+<li>如果弹窗提示不信任开发者，进入 <strong>设置-通用-VPN 与设备管理</strong>，选择对应证书并点击信任即可。</li>
+</ul>
+<h3>（1）爱思助手：<a href="https://www.i4.cn">https://www.i4.cn</a></h3>
+<p>用爱思助手进行 Apple ID 自签，主要就是选 IPA、登录账号、连设备、安装这几步。但痛点在于签名和安装是分开的，得先签好再装，比较折腾；另外掉签后不能续签，只能卸载重装。</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/01.png" alt="01"></p>
+<p><img src="./docs/img/ios-self-signing-tutorial/02.png" alt="02"></p>
+<p><img src="./docs/img/ios-self-signing-tutorial/03.png" alt="03"></p>
+<p>安装完成后的开发者模式、证书信任、到期续签等处理方式与 Sideloadly 基本一致。</p>
+<h3>（2）Sideloadly：<a href="https://sideloadly.io">https://sideloadly.io</a></h3>
+<p>Sideloadly 算是在电脑上自签比较常用的工具了，用起来直观，点一下就能自动签名并装到设备上；而且重新签名一般不用卸载旧版，数据都在。</p>
+<p>如遇服务器更新验证错误无法打开则可参考：<a href="https://tieba.baidu.com/p/8143874744">https://tieba.baidu.com/p/8143874744</a> (有逆向基础可尝试👇)</p>
+<blockquote>
+<p>macOS 跳过更新校验失败窗口：打开终端输入 <code>strings -t x Sideloadly | grep -i &quot;failed to check for updates&quot;</code>，获取偏移地址 <code>0xFC42EE</code>，然后在 IDA 中 <code>undefine</code> 字符串，将 <code>Failed to check for updates:</code> 组成新的字符串，再 <code>xrefs</code> 过去将 <code>jnz</code> 指令 <code>nop</code> 即可。</p>
+</blockquote>
+<p><img src="./docs/img/ios-self-signing-tutorial/04.png" alt="04"></p>
+<p>按照图中配置 Apple ID、目标设备和 IPA 文件，确认无误后点击 Start 开始安装。</p>
+<h3>（3）SideStore：<a href="https://github.com/SideStore/SideStore">https://github.com/SideStore/SideStore</a></h3>
+<p>Sideloadly 和爱思助手每次签名续签通常都要重新连接电脑。而 SideStore 只需在首次配置完成后，后续可在设备端完成续签，更适合长期使用。</p>
+<p>推荐使用自动化配置工具 <a href="https://github.com/nab138/iloader">iLoader</a> 进行首次环境配置。该工具可自动下发配对文件并完成 SideStore 的安装，同时支持选择是否集成 LiveContainer (建议直接安装二合一版本)。</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/05.png" alt="05"></p>
+<p>安装完成后打开 SideStore，进入 Settings 登录 Apple ID。这个步骤可能需要代理，具体是否需要和网络环境有关。</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/06.png" alt="06"></p>
+<p>配置完成后即可进行续签。比如下面这种只剩 6 天过期的情况，如果直接点击 Refresh All，可能会因为网络或配对环境问题导致续签失败。</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/07.png" alt="07"></p>
+<p>续签前需要先安装并启用 LocalDevVPN（需要外区账号下载）</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/08.png" alt="08"></p>
+<p><img src="./docs/img/ios-self-signing-tutorial/09.png" alt="09"></p>
+<p>启用后再回到 SideStore 刷新应用，续签流程就完成了。</p>
+<h3>（4）LiveContainer + SideStore 二合一版本的 JIT 开启办法</h3>
+<p>通过 iLoader 安装 LiveContainer + SideStore 二合一版本后，即可在 LiveContainer 容器中运行 SideStore。该版本设备上仅显示一个 LiveContainer 应用（内置 SideStore 功能），通过将 SideStore 运行于容器内，自签名额占用从 2 个减至 1 个；部署后按 SideStore 引导操作即可。方案默认支持免 JIT 运行（打开 LiveContainer 的“设置-免 JIT 模式-从 SideStore 导入证书”再点击“免 JIT 模式诊断”），若对性能有更高要求（如大型游戏或模拟器），可研究开启 JIT——该技术能在运行时将字节码动态编译为机器码，对容器化运行环境尤其能显著提升效率。</p>
+<p>下载最新版本的 <a href="https://github.com/StikDebug/StikDebug/releases/latest">StikDebug</a> 并使用 SideStore 签名（需要留给它一个自签名额）</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/10.png" alt="10"></p>
+<p>初始化设置配置如下：</p>
+<ul>
+<li>先开启 LocalDevVPN 再打开 StikDebug 并点击左上角的按钮选择“我的iPad-LiveContainer-SideStore-Documents-ALTPairingFile.mobiledevicepairing”即可与 SideStore、LiveContainer 共用配对文件</li>
+<li>再在 StikDebug 的 “Apps-JIT-Apps with get-task-allow” 中选择 LiveContainer，然后在 LiveContainer 选择“设置-JIT启用工具-StikDebug”</li>
+<li>（可选）将 StikDebug 的 “Settings-Behavior-Confirm JIT Links” 关闭</li>
+</ul>
+<p>为单个 LiveContainer 容器应用开启 JIT 办法如下：</p>
+<ul>
+<li>在 LiveContainer 的 App 长按需要开启 JIT 的应用“设置-带JIT启动”</li>
+<li>长按“添加到主屏幕-复制启动链接(后续写入 Launch URL 中)”</li>
+<li>长按“添加到主屏幕-保存App图标(建议保存在容器目录中)”</li>
+<li>在快捷指令中创建以下内容</li>
+</ul>
+<p><img src="./docs/img/ios-self-signing-tutorial/11.png" alt="11"></p>
+<p>然后在右侧点击添加到主屏幕（图像选择前面保存的 App 图标），即可在桌面上显示应用并快捷启动(全称仅点击 App 一次)👇</p>
+<p><img src="./docs/img/ios-self-signing-tutorial/12.gif" alt="12"></p>
+
+                </div>
+
+                <div class="article-tags">
+                    <div class="post-tags" id="article-tags"><span class="post-tag">#iOS</span><span class="post-tag">#IPA签名</span></div>
+                </div>
+
+                <div class="article-pagination-wrapper">
+                    <div class="pagination" id="pagination"><div class="pagination">
+                <div class="pagination-prev">
+                    <a href="articles/caddy-reverse-proxy.html">
+                        <i class="fas fa-arrow-left"></i> 上一篇: macOS 本地反向代理持久化教程
+                    </a>
+                </div>
+            
+                <div class="pagination-next">
+                    <a href="articles/arcaea-scene-analysis.html">
+                        下一篇: 【未加密】Arcaea 游戏场景系统分析 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

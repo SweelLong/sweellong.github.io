@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浮华のloc ~ NulCorePivot Team</title>
+    <link rel="icon" href="./favicon-128x128.png" type="image/png" sizes="128x128">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./favicon-128x128.png" sizes="128x128">
+    <link rel="bookmark" href="./favicon.ico" type="image/x-icon">
+    <link rel="mask-icon" href="./favicon.ico" type="image/x-icon">
+  <script type="module" crossorigin src="./assets/index-C-UUDgzQ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/live2d-ByFhGtQ7.js">
+  <link rel="stylesheet" crossorigin href="./assets/live2d-IUjzm4mE.css">
+    <meta name="description" content="浮华のloc 是由 NulCorePivot Team 协作维护的技术知识库，收录编程、网络、逆向工程、动态调试、工具资源和项目实践。">
+    <meta name="keywords" content="技术知识库, 技术文章, 资源索引, 浮华のloc, NulCorePivot, NulCorePivot Team, 编程, 网络, 逆向工程, 动态调试, 技术博客">
+    <meta name="author" content="NulCorePivot Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://blog.swiro.top/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="浮华のloc ~ NulCorePivot Team">
+    <meta property="og:description" content="浮华のloc 是由 NulCorePivot Team 协作维护的技术知识库，收录编程、网络、逆向工程、动态调试、工具资源和项目实践。">
+    <meta property="og:url" content="https://blog.swiro.top/">
+    <meta property="og:site_name" content="浮华のloc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="浮华のloc ~ NulCorePivot Team">
+    <meta name="twitter:description" content="浮华のloc 是由 NulCorePivot Team 协作维护的技术知识库，收录编程、网络、逆向工程、动态调试、工具资源和项目实践。">
+    <meta name="baidu-site-verification" content="codeva-zJjGIzpfMr">
+    <meta name="bytedance-verification-code" content="Vd/fDiDOeBzUPLnzOQkh">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">NulCorePivot</div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+            <a href="#home" class="nav-link">首页</a>
+            <a href="#archive" class="nav-link">归档</a>
+            <a href="#links" class="nav-link">链接</a>
+            <a href="#library" class="nav-link">文库</a>
+            <a href="#about" class="nav-link">关于</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索文章..."
+                    style="display: none; width: 200px; padding: 8px; border-radius: 20px; border: 1px solid #ddd; margin-right: 10px;">
+                <i class="fas fa-search" id="search-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>浮华のloc</h1>
+            <p id="jinrishici-sentence"></p>
+        </div>
+        <div class="hero-bg-container">
+            <div class="hero-bg" id="bg-layer-1"></div>
+            <div class="hero-bg" id="bg-layer-2"></div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="main-posts-area">
+            <div class="tags-filter">
+                <div class="tags-container">
+                    <span class="tag-filter active" data-tag="all">全部</span>
+                </div>
+            </div>
+
+            <div class="posts-container" id="posts-list">
+            </div>
+
+            <div class="pagination-controls">
+                <div class="page-size-selector">
+                    <label for="page-size">每页显示：</label>
+                    <select id="page-size" name="page-size">
+                        <option value="3" selected>3 篇</option>
+                        <option value="5">5 篇</option>
+                        <option value="10">10 篇</option>
+                        <option value="20">20 篇</option>
+                    </select>
+                </div>
+                <div class="pagination" id="pagination">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <main class="main-content archive-page" style="display: none;" id="archive">
+        <div class="archive-container">
+            <h2><i class="fas fa-archive"></i>文章归档</h2>
+            <div class="archive-section-filters" id="archive-section-filters" aria-label="按文章分区筛选"></div>
+            <div class="archive-list" id="archive-list">
+            </div>
+        </div>
+    </main>
+
+    <main class="main-content links-page" style="display: none;" id="links">
+        <div class="links-container">
+            <h2><i class="fas fa-link"></i>资源推荐</h2>
+            <div class="category-index" id="links-index"></div>
+            <div class="links-grid" id="links-list">
+            </div>
+        </div>
+    </main>
+
+    <main class="main-content library-page" style="display: none;" id="library">
+        <div class="links-container">
+            <h2><i class="fas fa-book-open"></i>文库</h2>
+            <div class="category-index" id="library-index"></div>
+            <div class="links-grid" id="library-list">
+            </div>
+        </div>
+    </main>
+
+    <main class="main-content about-page" style="display: none;" id="about">
+        <div class="about-container">
+            <h2><i class="fas fa-circle-info"></i>关于本站</h2>
+            <div class="about-content">
+                <div class="about-section ncp-section">
+                    <h3><i class="fas fa-users"></i>NulCorePivot</h3>
+                    <div class="ncp-profile">
+                        <div class="ncp-logo-wrap">
+                            <img class="ncp-logo" src="./assets/nulcorepivot-C4FGRwHT.png" alt="NulCorePivot Logo">
+                        </div>
+                        <div class="ncp-copy">
+                            <h4>NulCorePivot Team</h4>
+                            <p class="about-desc">一个以技术研究与工程实践为核心的协作团队，关注软件开发、逆向工程、动态调试、工具开发与技术资料整理。</p>
+                            <p class="about-desc">团队自 2026 年起参与维护浮华のloc，负责内容协作、资源索引与站点工程维护。</p>
+                            <a class="ncp-link" href="https://github.com/SweelLong/NulCorePivot" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-code-branch"></i>github.com/SweelLong/NulCorePivot
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-id-card"></i>站点信息</h3>
+                    <h4 class="info-subheading"><i class="fas fa-feather"></i>站点简介</h4>
+                    <p class="about-desc">浮华のloc 始建于 2020 年，早期用于整理 C#、前端和开发学习记录；2021 年起，内容逐渐扩展到网络、系统配置和工具使用，并形成持续维护的资料库；2024 年加入更多 C/C++、算法、Web 开发和工程实践内容，逐步转向可检索的技术归档；2026 年起由 NulCorePivot Team 协作维护，面向技术文章、资料沉淀、资源索引和项目实践持续建设。</p>
+                    <h4 class="info-subheading"><i class="fas fa-circle-info"></i>基本信息</h4>
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <span class="tech-name">名称</span>
+                            <span class="tech-desc">浮华のloc</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">维护团队</span>
+                            <span class="tech-desc">NulCorePivot Team</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">QQ 交流群</span>
+                            <span class="tech-desc"><a href="https://qm.qq.com/q/SoSaElMcA6" target="_blank">756907386</a></span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">联系邮箱</span>
+                            <span class="tech-desc"><a href="mailto:contact@swiro.top">contact@swiro.top</a></span>
+                        </div>
+                    </div>
+                    <h4 class="info-subheading"><i class="fas fa-layer-group"></i>维护方向</h4>
+                    <div class="hobbies-grid">
+                        <div class="hobby-item">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>开发笔记</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-microchip"></i>
+                            <span>逆向工程</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-link"></i>
+                            <span>资源索引</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-screwdriver-wrench"></i>
+                            <span>工具开发</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-bug"></i>
+                            <span>动态调试</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-terminal"></i>
+                            <span>系统编程</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-code-branch"></i>
+                            <span>项目实践</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-chart-simple"></i>站点统计</h3>
+                    <div class="stats-grid">
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-file-alt"></i>文章</div>
+                            <div class="stats-value" id="total-posts">0</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-folder"></i>分类</div>
+                            <div class="stats-value" id="total-categories">0</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-tags"></i>标签</div>
+                            <div class="stats-value" id="total-tags">0</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-font"></i>字数</div>
+                            <div class="stats-value" id="total-words">0</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-calendar"></i>运行天数</div>
+                            <div class="stats-value" id="uptime-days">0</div>
+                        </div>
+                        <div class="stats-item">
+                            <div class="stats-label"><i class="fas fa-sync"></i>最近更新</div>
+                            <div class="stats-value" id="last-updated">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-server"></i>技术栈</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <span class="tech-name">编程语言</span>
+                            <span class="tech-desc">C# · C++ · Python · Java · Go · ArkTS · Swift · AArch64 Assembly</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Web 技术</span>
+                            <span class="tech-desc">Node.js · HTML · CSS · JavaScript · Vue</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">数据库</span>
+                            <span class="tech-desc">MySQL · SQLite · TiDB</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">逆向工程</span>
+                            <span class="tech-desc">IDA Pro · LLDB · Frida</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">站点技术</span>
+                            <span class="tech-desc">Vite · ES Modules · Node.js · Markdown · YAML</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Copyright 2020~2026 &copy; 浮华のloc</p>
+            <p>Maintained by NulCorePivot Team.</p>
+            <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2025107746号</a></p>
+        </div>
+    </footer>
+</body>
+
+</html>
